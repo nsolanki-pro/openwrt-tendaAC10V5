@@ -50,7 +50,7 @@
 		#address-cells = <1>;
 		#size-cells = <0>;
 
-		cpu@0 {
+		cpu0: cpu@0 {
 			device_type = "cpu";
 			compatible = "mti,interaptiv";
 			reg = <0>;
@@ -59,7 +59,7 @@
 			clock-latency = <0>;
 		};
 
-		cpu@1 {
+		cpu1: cpu@1 {
 			device_type = "cpu";
 			compatible = "mti,interaptiv";
 			reg = <1>;
@@ -67,7 +67,7 @@
 			clock-names = "cpu";
 			clock-latency = <0>;
 		};
-		cpu@2 {
+		cpu2: cpu@2 {
 			device_type = "cpu";
 			compatible = "mti,interaptiv";
 			reg = <2>;
@@ -75,7 +75,7 @@
 			clock-names = "cpu";
 			clock-latency = <0>;
 		};
-		cpu@3 {
+		cpu3: cpu@3 {
 			device_type = "cpu";
 			compatible = "mti,interaptiv";
 			reg = <3>;
@@ -302,6 +302,32 @@
 			pinctrl-names = "default";
 			pinctrl-0 = <&uart2_pins>;
 			status = "disabled";
+		};
+
+		/*
+		 * DesignWare APB timers clocked from the 100 MHz bus, so they
+		 * keep time when cpufreq changes the CPU clock (the GIC timer
+		 * and the CP0 counter both run off it). The dw_apb driver
+		 * makes the first node a clockevent and the second the
+		 * clocksource and sched_clock. The block has one reset; only
+		 * the first node pulses it, or timer1's init would reset
+		 * timer0.
+		 */
+		timer0: timer@18600000 {
+			compatible = "snps,dw-apb-timer";
+			reg = <0x18600000 0x14>;
+			interrupts = <GIC_SHARED 234 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&timerclk 0>;
+			clock-names = "timer";
+			resets = <&timerrst 0>;
+		};
+
+		timer1: timer@18600014 {
+			compatible = "snps,dw-apb-timer";
+			reg = <0x18600014 0x14>;
+			interrupts = <GIC_SHARED 235 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&timerclk 0>;
+			clock-names = "timer";
 		};
 
 		watchdog: watchdog@18700000 {
