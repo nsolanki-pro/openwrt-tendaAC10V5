@@ -142,7 +142,7 @@ static unsigned long sf19a28_pll_recalc_rate(struct clk_hw *hw,
 	u32 fbdiv = sf_pll_param_get(priv, PLL_FBDIV_HI, PLL_FBDIV_LO);
 	u32 postdiv1 = sf_pll_param_get(priv, PLL_POSTDIV1_HI, PLL_POSTDIV1_LO);
 	u32 postdiv2 = sf_pll_param_get(priv, PLL_POSTDIV2_HI, PLL_POSTDIV2_LO);
-	u32 pll_pd = sf_readl(cmn_priv, PLL_PD);
+	u32 pll_pd = sf_readl(cmn_priv, priv->offset + REG_PLL_PD);
 	u32 ref = parent_rate / refdiv;
 	u32 rate = ref * fbdiv;
 	u32 frac;
